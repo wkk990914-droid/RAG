@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  rag-system:
+    build: .
+    ports:
+      - "8000:8000"  # FastAPI后端
+      - "7860:7860"  # Gradio前端
+    volumes:
+      - ./data:/app/data  # 数据存储目录
+      - ./logs:/app/logs  # 日志目录
+    environment:
+      - EMBEDDING_MODEL=BAAI/bge-large-zh-v1.5
+      - RERANKER_MODEL=BAAI/bge-reranker-large
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    
+  # 可选：添加Redis缓存
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+
+volumes:
+  data:
+  logs:
